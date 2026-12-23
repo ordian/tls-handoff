@@ -1,0 +1,15 @@
+[package]
+name = "tls-handoff"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "time", "sync", "macros", "process", "signal"] }
+rustls = { version = "0.23", default-features = false, features = ["std", "ring", "tls12"] }
+rcgen = { version = "0.14", default-features = false, features = ["ring", "pem"] }
+ring = "0.17"
+nix = { version = "0.30", features = ["socket", "uio", "signal", "process", "fs", "net", "time"] }
+libc = "0.2"
+
+[profile.release]
+debug = 1
